@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>student profile system</title>
+  <link rel="stylesheet" type="text/css" href="tss.css" />
+  <header class="site-header">
+    <h1>Mizero TSS student profile system</h1>
+    <nav class="site-nav">
+      <a href="#" id="nav-home">home</a>
+      <a href="#" id="nav-about">about</a>
+    </nav>
+  </header>
+</head>
+<body>
+  <div class="page-frame">
+    <main id="content">
+      <div id="about-content" class="hidden"></div>
+
+      <form class="profile-form" id="student-form">
+
+        <section class="section-block">
+          <label class="section-title">Student information</label>
+          <div class="field-row">
+            <label for="name">Name:</label>
+            <input id="name" type="text" value="" placeholder="ENTER YOUR NAME HERE!!!" />
+          </div>
+          <button type="button">Update info</button>
+        </section>
+      </form>
+<br><br>
+      <form class="profile-form" id="contact-form" action="#" method="post"> 
+        <section class="section-block">
+
+          <label class="section-title">Contact form</label>
+          <div class="field-row">
+            <textarea id="name" rows="1" placeholder="ENTER YOUR NAME!!!"></textarea>
+          </div>
+          <div class="field-row">
+            <textarea id="email" rows="1" placeholder="ENTER YOUR EMAIL!!!"></textarea>
+          </div>
+          <button type="submit">Submit</button>
+        </section>
+      </form>
+</main>
+  </div>
+  <footer class="site-footer">
+    <p>&copy; 2026 Mizero TSS student profile system <br>Designed by Mugisha Lodrigue <br>Email:mugishalodrigue741@gmail.com</p>
+  </footer>
+  <script>
+    const navHome = document.getElementById('nav-home');
+    const studentForm = document.getElementById('student-form');
+    const contactForm = document.getElementById('contact-form');
+    function showToast(message, type = 'success') {
+      const existing = document.getElementById('toast-message');
+      const toast = existing || (() => {
+        const el = document.createElement('div');
+        el.id = 'toast-message';
+        el.className = 'toast-message';
+        document.body.appendChild(el);
+        return el;
+      })();
+      toast.dataset.type = type;
+      toast.textContent = message;
+      toast.classList.add('show');
+      window.clearTimeout(showToast._t);
+      showToast._t = window.setTimeout(() => {
+        toast.classList.remove('show');
+      }, 2200);
+    }
+    const updateBtn = document.querySelector('#student-form button[type="button"]');
+    updateBtn?.addEventListener('click', () => {
+      showToast('Update info saved successfully!', 'success');
+    });
+    contactForm?.addEventListener('submit', (e) => {
+      e.preventDefault();
+      showToast('Message submitted successfully!', 'success');
+    });
+
+    navHome?.addEventListener('click', (e) => {
+      e.preventDefault();
+      document.getElementById('student-form')?.classList.remove('hidden');
+      document.getElementById('contact-form')?.classList.remove('hidden');
+      document.getElementById('about-content')?.classList.add('hidden');
+
+      document.getElementById('student-form')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      setTimeout(() => {
+        document.getElementById('contact-form')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }, 350);
+    });
+
+    const navAbout = document.getElementById('nav-about');
+    const aboutSection = document.getElementById('about-content');
+
+    navAbout?.addEventListener('click', async (e) => {
+      e.preventDefault();
+      document.getElementById('student-form')?.classList.add('hidden');
+      document.getElementById('contact-form')?.classList.add('hidden');
+      try {
+        const res = await fetch('./about.html');
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        const html = await res.text();
+        if (aboutSection) aboutSection.innerHTML = html;
+      } catch (err) {
+        if (aboutSection) aboutSection.textContent = 'The Student profile System is designed to improve efficiency in educational institutions by digitizing academic and administrative processes. It provides secure access to student records.';
+      }
+      aboutSection?.classList.remove('hidden');
+      aboutSection?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    });
+  </script>
+
+</body>
+</html>
+
+
+
+
